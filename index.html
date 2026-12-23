@@ -233,7 +233,7 @@ body.t1fs .fs-exit:hover,body.t1fs .fs-exit:focus-visible{opacity:1}
 .win .wfoot{position:absolute;left:6px;right:6px;bottom:6px;height:50px;display:flex;gap:8px;justify-content:flex-end;align-items:center}
 .wb{background:#d6d6d6;border:1px solid #b3b3b3;color:#1a1a1a;font-size:17px;padding:0 16px;height:44px;min-width:110px;border-radius:2px}
 .wb:hover{background:#cacaca}
-.wb.green,.wb[aria-pressed="true"]{background:#5cb03a;border-color:#4b9a2c;color:#fff}
+.wb.green,.wb[aria-pressed="true"]{background:#5cb03a;border-color:#4b9a2c;color:#0f172a}
 .wb.cur{box-shadow:0 0 0 3px #ffde00}
 .wb.red{color:#d11}
 .wb[disabled]{opacity:.45;cursor:not-allowed}
@@ -327,7 +327,7 @@ body.t1fs .fs-exit:hover,body.t1fs .fs-exit:focus-visible{opacity:1}
 /* below-device controls (big targets, used on phones) */
 .under{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:10px 0 0}
 .under button{background:#1f2a37;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:700;font-size:.95rem;min-width:52px}
-.under button.knobp{background:#2b8a3e}
+.under button.knobp{background:#237032}
 .under .hint{font-size:.8rem;color:var(--muted);width:100%;text-align:center}
 .scr-off{position:absolute;inset:0;background:#000;z-index:20;display:flex;align-items:center;justify-content:center;color:#d9d9d9;font-size:30px;letter-spacing:2px;text-align:center;line-height:1.5}
 .scr-off[hidden]{display:none}
@@ -564,7 +564,7 @@ details.alarm p{font-size:.92rem;margin-bottom:10px}
               <div class="t1-bezel">
                 <div class="t1-screenbox" id="screenbox">
                   <div class="screen" id="screen">
-                    <button class="scr-mode" id="btnModeName" aria-label="Patient group and active mode. Touch to open Modes"><svg viewBox="0 0 16 30" aria-hidden="true"><circle cx="8" cy="4" r="3.6"/><path d="M3 9h10l1.5 10h-2.5l-.8 10h-2.4l-.6-8h-.4l-.6 8H4.8L4 19H1.5z"/></svg><span id="modeName">NIV-ST</span></button>
+                    <button class="scr-mode" id="btnModeName" title="Patient group and active mode. Touch to open Modes"><svg viewBox="0 0 16 30" aria-hidden="true"><circle cx="8" cy="4" r="3.6"/><path d="M3 9h10l1.5 10h-2.5l-.8 10h-2.4l-.6-8h-.4l-.6 8H4.8L4 19H1.5z"/></svg><span id="modeName">NIV-ST</span></button>
                     <button class="scr-msg" id="msgbar" aria-live="polite" aria-label="Message bar. Touch to open the alarm buffer"></button>
                     <button class="scr-modes" id="btnModes" data-open="modes">Modes</button>
                     <div class="lockic" aria-hidden="true">🔒</div>
@@ -2427,7 +2427,7 @@ function ctlHTML(cls, key, scope, val, extra) {
   if (key === 'o2' && scope === 'ctrl' && V.o2Enrich > 0 && !act) {
     return `<button class="${cls} enrich" data-kf data-scope="ctrl" data-key="o2" aria-label="O2 enrichment 100% active"><span class="c">100<small>%</small></span><span class="lb">${Math.floor(V.o2Enrich / 60)}:${String(Math.floor(V.o2Enrich % 60)).padStart(2, '0')}</span></button>`;
   }
-  return `<button class="${cls} ${act ? 'act' : ''} ${extra && extra.cls ? extra.cls : ''}" data-kf data-scope="${scope}" data-key="${key}" aria-pressed="${act}" aria-label="${esc(lb)} ${valStr(scope, key, v)} ${esc(d.unit)}">
+  return `<button class="${cls} ${act ? 'act' : ''} ${extra && extra.cls ? extra.cls : ''}" data-kf data-scope="${scope}" data-key="${key}" aria-pressed="${!!act}" aria-label="${esc(lb)} ${valStr(scope, key, v)} ${esc(d.unit)}">
     <span class="c">${valStr(scope, key, v)}<small>${esc(d.unit)}</small></span><span class="rng"><i>${d.list ? ieStr(d.list[0]) : d.off0 && scope !== 'lim' ? 'Off' : fmt(d.min, d.dp || 0)}</i><i>${d.list ? ieStr(d.list[d.list.length - 1]) : fmt(d.max, d.dp || 0)}</i></span><span class="lb">${esc(lb)}</span></button>`;
 }
 function renderRcol() {
